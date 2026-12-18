@@ -12,8 +12,9 @@ Practical, evidence-driven tutorials for Claude Code, from the agentic loop to a
 | 04 | [Reusable engineering Skills](examples/04-skills/README.md) | Offline fixture and helper verified; runtime rehearsal pending |
 | 05 | [Hooks and lifecycle enforcement](examples/05-hooks/README.md) | Implementation published; verification pending |
 | 06 | [MCP and external capabilities](examples/06-mcp/README.md) | Original authority tests passed; SDK and runtime verification pending |
+| 07 | [Subagents, teams and worktrees](examples/07-orchestration/README.md) | Published; CI and runtime pending |
 
-Future examples will cover subagents, worktrees, plugins and advanced engineering workflows. Each is implemented and reviewed separately.
+Future examples will cover plugins and advanced engineering workflows. Each is implemented and reviewed separately.
 
 ## Working convention
 
