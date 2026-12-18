@@ -1,0 +1,5 @@
+:root { --surface:#fff; --text:#172033; --focus:#174ea6; --space:1rem; }
+body { margin:0; background:var(--surface); color:var(--text); font:1rem/1.5 system-ui,sans-serif; }
+main { max-width:48rem; margin:auto; padding:var(--space); overflow-wrap:anywhere; }
+select { max-width:100%; font:inherit; }
+:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }

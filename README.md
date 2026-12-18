@@ -14,7 +14,8 @@ Practical, evidence-driven tutorials for Claude Code, from the agentic loop to a
 | 06 | [MCP and external capabilities](examples/06-mcp/README.md) | Cumulative CI passed including SDK probe; runtime pending |
 | 07 | [Subagents, teams and worktrees](examples/07-orchestration/README.md) | Cumulative CI passed; runtime pending |
 | 08 | [Plugins and distribution](examples/08-plugins/README.md) | Cumulative CI passed; runtime pending |
-| 09 | [PRD to product](examples/09-prd-to-product/README.md) | Starter published; model CI pending; UI live task |
+| 09 | [PRD to product](examples/09-prd-to-product/README.md) | Model CI passed; UI live task |
+| 10 | [Testing and automated acceptance](examples/10-testing/README.md) | Published; CI and runtime pending |
 
 Future examples will cover advanced engineering workflows. Each is implemented and reviewed separately.
 
