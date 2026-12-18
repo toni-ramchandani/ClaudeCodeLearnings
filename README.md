@@ -17,9 +17,10 @@ Practical, evidence-driven tutorials for Claude Code, from the agentic loop to a
 | 09 | [PRD to product](examples/09-prd-to-product/README.md) | Model CI passed; UI live task |
 | 10 | [Testing and automated acceptance](examples/10-testing/README.md) | Offline and Chromium CI passed; runtime pending |
 | 11 | [Issue to PR](examples/11-issue-to-pr/README.md) | Cumulative CI passed; runtime pending |
-| 12 | [Operational intelligence](examples/12-operational-intelligence/README.md) | Published; CI and runtime pending |
+| 12 | [Operational intelligence](examples/12-operational-intelligence/README.md) | Cumulative CI passed; runtime pending |
+| 13 | [Durable orchestration](examples/13-durable-orchestration/README.md) | Published; CI and runtime pending |
 
-Future examples will cover advanced engineering workflows. Each is implemented and reviewed separately.
+All 13 examples published. Full runtime rehearsal remains pending.
 
 ## Working convention
 
@@ -27,4 +28,4 @@ Use disposable local workspaces, normal permission prompts, synthetic data and i
 
 ## Regression verification
 
-Run `python -B verification/regression.py` from the repository root. Install Example 06 requirements and add `--mcp` for protocol verification. Intentional red starters are checked as negative controls, not treated as passing applications. See [Actions](../../actions) for commit-specific results. Runtime rehearsal remains separate.
+Run `python -B verification/regression.py` from the repository root. Install Example 06 requirements and add `--mcp` for protocol verification. Intentional red starters are checked as negative controls, not treated as passing applications. See [Actions](https://github.com/toni-ramchandani/ClaudeCodeLearnings/actions) for commit-specific results. Runtime rehearsal remains separate.
