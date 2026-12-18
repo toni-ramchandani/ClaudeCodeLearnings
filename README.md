@@ -10,11 +10,12 @@ Practical, evidence-driven tutorials for Claude Code, from the agentic loop to a
 | 02 | [Specification and Plan mode](examples/02-specification-and-plan/README.md) | Offline acceptance tests verified; runtime rehearsal pending |
 | 03 | [Context engineering](examples/03-context-engineering/README.md) | Offline reference verified; runtime rehearsal pending |
 | 04 | [Reusable engineering Skills](examples/04-skills/README.md) | Offline fixture and helper verified; runtime rehearsal pending |
-| 05 | [Hooks and lifecycle enforcement](examples/05-hooks/README.md) | Implementation published; verification pending |
-| 06 | [MCP and external capabilities](examples/06-mcp/README.md) | Original authority tests passed; SDK and runtime verification pending |
-| 07 | [Subagents, teams and worktrees](examples/07-orchestration/README.md) | Published; CI and runtime pending |
+| 05 | [Hooks and lifecycle enforcement](examples/05-hooks/README.md) | Cumulative CI passed; runtime pending |
+| 06 | [MCP and external capabilities](examples/06-mcp/README.md) | Cumulative CI passed including SDK probe; runtime pending |
+| 07 | [Subagents, teams and worktrees](examples/07-orchestration/README.md) | Cumulative CI passed; runtime pending |
+| 08 | [Plugins and distribution](examples/08-plugins/README.md) | Published; CI and runtime pending |
 
-Future examples will cover plugins and advanced engineering workflows. Each is implemented and reviewed separately.
+Future examples will cover advanced engineering workflows. Each is implemented and reviewed separately.
 
 ## Working convention
 

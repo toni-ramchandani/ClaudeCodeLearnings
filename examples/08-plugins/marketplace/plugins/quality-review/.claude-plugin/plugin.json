@@ -1,0 +1,8 @@
+{
+  "name": "quality-review",
+  "version": "0.1.0",
+  "description": "Read-only synthetic promotion review",
+  "author": {
+    "name": "ClaudeCodeLearnings"
+  }
+}

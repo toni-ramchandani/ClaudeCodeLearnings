@@ -1,0 +1,13 @@
+{
+  "name": "claude-code-learnings-lab",
+  "owner": {
+    "name": "ClaudeCodeLearnings"
+  },
+  "plugins": [
+    {
+      "name": "quality-review",
+      "source": "./plugins/quality-review",
+      "description": "Synthetic promotion review"
+    }
+  ]
+}
