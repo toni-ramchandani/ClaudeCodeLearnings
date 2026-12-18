@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing practice</title>
+<style>
+body { background:#15171b; color:#f5f5f5; font:1.2rem system-ui; max-width:40rem; margin:3rem auto; padding:1rem; }
+input, button { font:inherit; padding:.5rem; }
+input { box-sizing:border-box; width:100%; }
+</style>
+<h1>Typing practice</h1>
+<p id="target">Practice makes progress.</p>
+<label for="entry">Type the text</label>
+<input id="entry" autocomplete="off" spellcheck="false">
+<p>Matching characters: <output id="count" for="entry">0</output></p>
+<p>Combo: <output id="combo" for="entry">0</output></p>
+<button id="reset" type="button">Reset</button>
+<script type="module">
+import { matchingCharacters, combo } from './core.mjs';
+const target = document.getElementById('target').textContent;
+const entry = document.getElementById('entry');
+function render() {
+  document.getElementById('count').textContent = matchingCharacters(target, entry.value);
+  document.getElementById('combo').textContent = combo(target, entry.value);
+}
+entry.addEventListener('input', render);
+document.getElementById('reset').addEventListener('click', () => {
+  entry.value = '';
+  render();
+  entry.focus();
+});
+render();
+</script>
+</html>
