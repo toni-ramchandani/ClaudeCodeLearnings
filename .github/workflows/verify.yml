@@ -26,3 +26,26 @@ jobs:
           node-version: '22'
       - run: python -m pip install -r examples/06-mcp/starter/requirements.txt
       - run: python -B verification/regression.py --mcp
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare reference candidate
+        run: |
+          mkdir -p "$RUNNER_TEMP/release-console"
+          cp examples/09-prd-to-product/starter/* "$RUNNER_TEMP/release-console/"
+          cp examples/10-testing/reference/* "$RUNNER_TEMP/release-console/"
+          echo '<link rel="stylesheet" href="styles.css">' >> "$RUNNER_TEMP/release-console/index.html"
+          echo "LAB_APP=$RUNNER_TEMP/release-console" >> "$GITHUB_ENV"
+      - run: npm install --ignore-scripts
+        working-directory: examples/10-testing/verification
+      - run: npx playwright install --with-deps chromium
+        working-directory: examples/10-testing/verification
+      - run: npx playwright test
+        working-directory: examples/10-testing/verification
