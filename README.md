@@ -18,3 +18,7 @@ Future examples will cover subagents, worktrees, plugins and advanced engineerin
 ## Working convention
 
 Use disposable local workspaces, normal permission prompts, synthetic data and independent verification. Never commit credentials or session transcripts. Ollama is the primary rehearsal route; native Claude is the alternative. Compatibility is measured, not assumed.
+
+## Regression verification
+
+Run `python -B verification/regression.py` from the repository root. Install Example 06 requirements and add `--mcp` for protocol verification. Intentional red starters are checked as negative controls, not treated as passing applications. See [Actions](../../actions) for commit-specific results. Runtime rehearsal remains separate.

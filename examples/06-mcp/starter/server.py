@@ -1,5 +1,6 @@
 """Pinned v1 SDK adapter, stdio only."""
-from typing import TypedDict, Literal
+from typing import Literal
+from typing_extensions import TypedDict
 from mcp.server.fastmcp import FastMCP
 from authority import quality_status
 
