@@ -1,0 +1,15 @@
+# Claude Code Learnings
+
+Practical, evidence-driven tutorials for Claude Code, from the agentic loop to advanced engineering workflows.
+
+## Examples
+
+| ID | Topic | Status |
+|---|---|---|
+| 01 | [Execution model and agentic loop](examples/01-agentic-loop/README.md) | Offline fixture verified; Claude runtime rehearsal pending |
+
+Future examples will cover planning, context engineering, Skills, hooks, MCP, subagents, worktrees, plugins and advanced engineering workflows. Each is implemented and reviewed separately.
+
+## Working convention
+
+Use disposable local workspaces, normal permission prompts, synthetic data and independent verification. Never commit credentials or session transcripts. Ollama is the primary rehearsal route; native Claude is the alternative. Compatibility is measured, not assumed.
