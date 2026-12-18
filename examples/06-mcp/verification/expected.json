@@ -1,0 +1,8 @@
+{
+  "project": "typing-live",
+  "revision": "demo-r1",
+  "gate": "FAIL",
+  "coverage_pct": 76,
+  "minimum_pct": 80,
+  "source": "synthetic-fixture"
+}
