@@ -1,0 +1,64 @@
+{
+  "window": "2026-12-01 UTC (synthetic snapshot)",
+  "candidates": [
+    [
+      "R1",
+      "a1"
+    ],
+    [
+      "R2",
+      "b2"
+    ],
+    [
+      "R3",
+      "c3"
+    ],
+    [
+      "R4",
+      "d4"
+    ],
+    [
+      "R5",
+      "e5"
+    ]
+  ],
+  "evidence": [
+    [
+      "E1",
+      "R1",
+      "a1",
+      "PASS"
+    ],
+    [
+      "E2",
+      "R2",
+      "old",
+      "PASS"
+    ],
+    [
+      "E3",
+      "R3",
+      "c3",
+      "FAIL"
+    ],
+    [
+      "E4",
+      "R5",
+      "e5",
+      "PASS"
+    ],
+    [
+      "E5",
+      "R5",
+      "e5",
+      "PASS"
+    ]
+  ],
+  "telemetry": [
+    {
+      "id": "T1",
+      "candidate": "R2",
+      "observation": "Latency increased; cause unknown"
+    }
+  ]
+}

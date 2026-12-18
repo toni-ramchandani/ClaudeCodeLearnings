@@ -15,8 +15,9 @@ Practical, evidence-driven tutorials for Claude Code, from the agentic loop to a
 | 07 | [Subagents, teams and worktrees](examples/07-orchestration/README.md) | Cumulative CI passed; runtime pending |
 | 08 | [Plugins and distribution](examples/08-plugins/README.md) | Cumulative CI passed; runtime pending |
 | 09 | [PRD to product](examples/09-prd-to-product/README.md) | Model CI passed; UI live task |
-| 10 | [Testing and automated acceptance](examples/10-testing/README.md) | Offline CI passed; browser pending |
-| 11 | [Issue to PR](examples/11-issue-to-pr/README.md) | Published; CI and runtime pending |
+| 10 | [Testing and automated acceptance](examples/10-testing/README.md) | Offline and Chromium CI passed; runtime pending |
+| 11 | [Issue to PR](examples/11-issue-to-pr/README.md) | Cumulative CI passed; runtime pending |
+| 12 | [Operational intelligence](examples/12-operational-intelligence/README.md) | Published; CI and runtime pending |
 
 Future examples will cover advanced engineering workflows. Each is implemented and reviewed separately.
 
