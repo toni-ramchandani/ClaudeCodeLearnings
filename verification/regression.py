@@ -64,6 +64,7 @@ def main():
         run([PY,"-B",str(six/"verification/verify.py"),str(six/"starter")]+(["--mcp"] if args.mcp else []),ROOT)
         run([PY,"-B",str(EX/"07-orchestration/verification/worktrees.py")],ROOT)
         run([PY,"-B",str(EX/"08-plugins/verification/check_package.py"),"-v"],ROOT)
+        run(["node","--test",str(EX/"09-prd-to-product/verification/model.test.mjs")],ROOT)
     print("Regression completed; MCP protocol "+("checked" if args.mcp else "not requested"))
 
 if __name__ == "__main__":
