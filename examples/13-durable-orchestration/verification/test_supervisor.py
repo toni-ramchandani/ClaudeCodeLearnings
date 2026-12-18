@@ -56,4 +56,20 @@ class Tests(unittest.TestCase):
     def test_replayed_completion(self):
         a=self.s.reserve("job"); self.s.finish("job",a,evidence())
         with self.assertRaises(ValueError): self.s.finish("job",a,evidence())
+    def test_competing_reservations(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        barrier=Barrier(2)
+        def reserve():
+            s=Supervisor(self.path)
+            barrier.wait(timeout=10)
+            try:
+                return s.reserve("job")
+            except ValueError:
+                return "denied"
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futures=[pool.submit(reserve) for _ in range(2)]
+            self.assertCountEqual([f.result(timeout=20) for f in futures],[1,"denied"])
+        self.assertEqual(self.s.status("job")[2:5],("running",1,1))
+
 if __name__=="__main__": unittest.main()

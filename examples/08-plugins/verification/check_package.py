@@ -10,6 +10,19 @@ MARKET = Path(__file__).resolve().parents[1] / "marketplace"
 PLUGIN = "plugins/quality-review"
 EXPECTED = {".claude-plugin/plugin.json", "agents/security-reviewer.md", "skills/review/SKILL.md"}
 
+def header(text):
+    # Deliberately restricted lab format, not a general YAML parser.
+    lines = text.splitlines()
+    if not lines or lines[0] != "---" or "---" not in lines[1:]:
+        raise ValueError("missing frontmatter")
+    result = {}
+    for line in lines[1:lines.index("---", 1)]:
+        key, sep, value = line.partition(": ")
+        if not sep or not key or not value or key in result:
+            raise ValueError("invalid or duplicate frontmatter")
+        result[key] = value
+    return result
+
 def validate(root):
     catalog = json.loads((root/".claude-plugin/marketplace.json").read_text(encoding="utf-8"))
     if catalog["name"] != "claude-code-learnings-lab" or len(catalog["plugins"]) != 1:
@@ -29,7 +42,7 @@ def validate(root):
         raise ValueError("unexpected manifest")
     agent = (plugin/"agents/security-reviewer.md").read_text(encoding="utf-8")
     skill = (plugin/"skills/review/SKILL.md").read_text(encoding="utf-8")
-    if "tools: Read, Glob, Grep" not in agent.split("---")[1].splitlines() or "disable-model-invocation: true" not in skill.split("---")[1].splitlines():
+    if header(agent) != {"name":"security-reviewer","description":"Inspect fail-open paths, evidence identity and unauthorized eligibility.","tools":"Read, Glob, Grep","model":"inherit"} or header(skill) != {"name":"review","description":"Review the synthetic promotion contract without edits.","disable-model-invocation":"true"}:
         raise ValueError("unexpected component policy")
     return {name:hashlib.sha256((root/name).read_bytes()).hexdigest() for name in sorted(actual)}
 
@@ -63,6 +76,18 @@ class PackageTests(unittest.TestCase):
         def change(root):
             p = root/PLUGIN/"agents/security-reviewer.md"
             p.write_text(p.read_text().replace("tools: Read, Glob, Grep","tools: Read, Glob, Grep, Bash"))
+        self.mutate(change)
+
+    def test_duplicate_tools(self):
+        def change(root):
+            p = root/PLUGIN/"agents/security-reviewer.md"
+            p.write_text(p.read_text().replace("tools: Read, Glob, Grep", "tools: Read, Glob, Grep\ntools: Bash"))
+        self.mutate(change)
+
+    def test_extra_skill_field(self):
+        def change(root):
+            p = root/PLUGIN/"skills/review/SKILL.md"
+            p.write_text(p.read_text().replace("disable-model-invocation: true", "disable-model-invocation: true\nallowed-tools: Bash"))
         self.mutate(change)
 
 if __name__ == "__main__":
