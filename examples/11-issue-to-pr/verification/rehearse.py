@@ -21,7 +21,7 @@ def main():
         shutil.copyfile(EX/"10-testing/starter/model.mjs",app/"model.mjs")
         def verify(expected,marker):
             shutil.copytree(app,oracle/"starter",dirs_exist_ok=True,ignore=shutil.ignore_patterns(".git"))
-            return run(oracle,"node","--test","verification/model.test.mjs",expected=expected,marker=marker)
+            return run(oracle,"node","--test","--test-reporter=tap","verification/model.test.mjs",expected=expected,marker=marker)
         def git(*args): return run(app,"git",*args)
         git("init","-b","main")
         git("config","user.name","Lab")

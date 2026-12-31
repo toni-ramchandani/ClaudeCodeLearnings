@@ -1,7 +1,7 @@
 # 02 — Specification engineering and Plan mode
 
 ## Why this lab exists
-A vague feature request can leave scoring semantics, completion, reset and scope unspecified. Claude Code can investigate and ask questions, but cannot infer private product decisions reliably. Plan mode provides a review checkpoint, not an OS sandbox. The exercise adapts the typing fixture in our playbook (v0.21, L03) and the work-request discussion in Chapter 3 of Ken Kousen's Claude Code: Up and Running. No course code is copied.
+A request to “add a streak counter” leaves several decisions open. Does a space finish a word? What happens after a correction? Ask for examples in Plan mode before changing the score.
 
 ## Architecture
 Input → pure matchingCharacters and combo functions → rendered outputs. The presenter owns an external acceptance contract and verifier. No dependencies. Node 20+ and Python 3 for optional local browser smoke; Git and PowerShell. Run from the repository root.

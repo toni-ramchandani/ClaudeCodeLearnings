@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Release Evidence Console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Release Evidence Console</h1>
+    <p>Synthetic data, read-only</p>
+    <label for="scenario">Evidence scenario</label>
+    <select id="scenario">
+      <option>eligible</option>
+      <option selected>stale</option>
+      <option>missing</option>
+      <option>failed</option>
+      <option>unavailable</option>
+      <option>loading</option>
+    </select>
+    <section id="card" aria-live="polite"></section>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

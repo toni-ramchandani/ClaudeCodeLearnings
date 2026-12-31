@@ -1,6 +1,6 @@
 # 08 — Plugins and distribution
 
-Adapted from Chapter 8 Plugins and playbook L17. The original reference bundles a manual review Skill and read-only security reviewer. This increment preserves that scope and adds a local marketplace and independent inventory checks. No executable hooks, MCP, mods, credentials or dependencies. Packaging is not a sandbox.
+Package a manual review skill and a read-only reviewer together. Test the package inventory before loading either component. This example contains no hooks or MCP servers.
 
 ## Setup
 From repository root, PowerShell:
@@ -51,7 +51,6 @@ For an upgrade exercise, create a separate reviewed copy with a new version, com
 Compare standalone project Skill/agent vs packaged components using same fixture/model/prompt. Record namespace, actual activation, findings, context footprint if supported, hashes, changes and cleanup. No inference performance claim. Plugin is distribution; Skill is procedure; agent is role; hook is lifecycle action; MCP is external capability. Avoid packaging unstable single-project instructions.
 
 ## Sources reviewed 2026-12-18
-- Supplied EPUB chapter 8 Plugins; playbook v0.21 L17; reference archive v0.20 ch08/review-plugin.
 - https://code.claude.com/docs/en/plugins/overview
 - https://code.claude.com/docs/en/plugins/manifest-reference
 - https://code.claude.com/docs/en/plugins/create-marketplace

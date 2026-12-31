@@ -1,6 +1,6 @@
 # 06 — MCP and external capabilities
 
-Based on chapter 7 of the supplied early-release book and playbook v0.21 L11–L13. Reuses our synthetic quality authority, not MockHub or a real SonarQube report. The purpose is to compare integration mechanisms, not teach server construction in depth.
+Ask the same question through a command line and a local MCP tool. Both use the same synthetic evidence, so a different answer should lead you to inspect the arguments and the tool result.
 
 ## Architecture
 CLI and MCP adapter call the same read-only domain function. Claude Code is the host; its MCP client launches the server over stdio. The model proposes a tool call, the host mediates it, the server executes it. Model inference and server transport are separate. No network or credentials are required by the server itself. Native inference is remote; local inference does not guarantee zero egress.
@@ -55,7 +55,7 @@ Compare fresh sessions with same model, effort, prompt and permission settings. 
 Tool annotations and structured results do not prove authority or correctness. Verify project/revision/source and compare to independent expected data. Server has no arbitrary command or write capability; local process still inherits OS authority and may have environment access. Use disposable account/workspace with no secrets, inspect server and dependencies, enforce OS isolation if needed. No real remote integrations or mutations. Exit Claude to stop stdio process, remove only the lab registration/config if needed, recreate fresh copies. Keep source repo unchanged.
 
 ## Evidence
-Original ch07 authority fixture from v0.20 freshly tested: four unittest methods passed; known CLI output matched expected record; unknown exited 2. New typed SDK adapter and external verifier are published but not executed here. SDK absent in validation environment. Claude Code, Ollama, Windows, tool search and full regression pending. Example 05 hook replay remains outstanding.
+The regression workflow runs the CLI tests and the optional SDK probe with --mcp. Check [Actions](https://github.com/toni-ramchandani/ClaudeCodeLearnings/actions) for the commit you are presenting. Successful protocol calls alone cannot confirm that a model selected the right tool.
 
 ## Primary references
 - https://code.claude.com/docs/en/mcp

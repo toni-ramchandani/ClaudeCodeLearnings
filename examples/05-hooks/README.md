@@ -1,6 +1,6 @@
 # 05 — Hooks and lifecycle enforcement
 
-Adapted from the supplied book chapter 6 and playbook v0.21 L10. Reuses the weather-service checkpoint from example 04. This is a bounded teaching policy, not a production security sandbox.
+Use the weather service from Example 04 to compare written instructions with a hook that can block a matching tool call. Observe a permitted edit, a denied edit and a broken hook.
 
 ## Setup
 Python 3.10+, Git, PowerShell, Claude Code v2.1.295+ (check installed support for exec-form args and onFailure), rehearsed native or local Ollama route. No pip install. Inspect all hook code before trusting a workspace. From repository root:
@@ -51,7 +51,7 @@ Run python -B "$source\verification\test_hooks.py" -v outside the agent workspac
 ## Lifecycle and design
 PreToolUse exit 0 means no veto, not unconditional permission. Exit 2 blocks the matched call. onFailure block covers supported execution failures/timeouts. PostToolUse runs after successful tools; it cannot undo the effect. The observer emits additionalContext, not a policy verdict. The fixed exec-form arguments avoid shell interpolation. PreSkillShellCommand is a different event for injected Skill commands. Stop hooks can request more work; avoid unbounded retry loops. Prompt/agent hooks use model judgment, unlike deterministic Python checks.
 
-Path resolution rejects outside-root and generated/.claude components after resolution; ordinary symlink aliases are covered by replay, not races, hardlinks, Windows alternate streams or every filesystem alias. Shell tools, other tools, external processes, configuration changes and user edits are outside scope. Do not use this fixture as a production security boundary. Use OS isolation, managed permissions and independent CI policy as appropriate.
+Path resolution rejects outside-root and generated/.claude components on both the normalized input and the resolved path. Replay covers ordinary symlink aliases in either direction where the OS allows link creation. Races, hard links, Windows alternate streams and other aliases remain outside this exercise. Shell tools, other tools, external processes, configuration changes and user edits are outside scope. Do not use this fixture as a production security boundary. Use OS isolation, managed permissions and independent CI policy as appropriate.
 
 ## References
 - https://code.claude.com/docs/en/hooks

@@ -1,5 +1,5 @@
 # 11 — Issue to PR
-Adapted from supplied EPUB chapter 9 and playbook L18–L20. Reuses Example 10 stale defect rather than repeating the promotion fixture. No real issue or PR is created by the lab.
+Take the stale revision defect from Example 10 through a local commit and a draft review. The [live workshop](../../live/) automates setup and adds independent challenges. Neither path creates a remote PR.
 ## Rehearse
 From repository root run python -B examples/11-issue-to-pr/verification/rehearse.py. It creates a disposable Git repo, verifies red, applies reference correction, checks scope, commits, verifies green at exact SHA, then rehearses revert (returns to intentionally defective baseline, not a safe production rollback).
 ## Live (PowerShell)

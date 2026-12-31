@@ -1,7 +1,7 @@
 # 04 — Reusable engineering Skills
 
 ## Objective
-Convert a recurring weather regression review into a reusable procedure. Learn discovery, invocation, supporting resources, script execution and dynamic context. Based on the supplied early-release book chapter 6 and playbook v0.21 L08–L09; reuses our original ch06 offline fixture, not course code. Standalone checkpoint; no dependency on the typing application.
+Review a small weather service twice. Compare a plain request with a reusable skill that carries the contract and runs a local regression check.
 
 ## Architecture
 Task → skill metadata match or explicit slash invocation → instructions → reference reads → authorized helper execution → evidence-backed review. Dynamic shell injection is a separate pre-render execution path. Skills are not enforcement.

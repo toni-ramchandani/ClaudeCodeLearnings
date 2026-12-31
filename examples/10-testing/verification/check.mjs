@@ -10,7 +10,7 @@ try{
  cpSync(join(prior,"starter"),join(tmp,"starter"),{recursive:true});
  cpSync(join(prior,"verification"),join(tmp,"verification"),{recursive:true});
  const target=join(tmp,"starter","model.mjs");
- const test=()=>spawnSync(process.execPath,["--test",join(tmp,"verification","model.test.mjs")],{encoding:"utf8",timeout:30000});
+ const test=()=>spawnSync(process.execPath,["--test","--test-reporter=tap",join(tmp,"verification","model.test.mjs")],{encoding:"utf8",timeout:30000});
  function verify(expected,marker){const r=test();console.log(r.stdout,r.stderr);if(r.status!==expected||!r.stdout.includes(marker))throw Error("unexpected result");}
  copyFileSync(join(lab,"starter","model.mjs"),target);
  verify(1,"not ok 2 - stale");

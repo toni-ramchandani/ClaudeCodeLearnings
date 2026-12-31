@@ -62,7 +62,7 @@ Repeat from a fresh starter copy using the other route. Record model/provider, C
 Keep the original repository unchanged. To repeat, create another isolated workspace using step 1. Do not use broad destructive Git commands.
 
 ## Evidence and limitations
-Offline validation of the original v0.20 chapter 1 fixture: baseline 2 tests, one ZeroDivisionError; reference correction 2 passing tests; constant-zero negative control one assertion failure. The correction was tested outside Claude Code. No actual Claude Code, Ollama or PowerShell execution was performed in the validation environment. Do not present expected tool traces as observed results.
+Offline scoring check: baseline 2 tests, one ZeroDivisionError; reference correction 2 passing tests; constant-zero negative control one assertion failure. The correction was tested outside Claude Code. No actual Claude Code, Ollama or PowerShell execution was performed in the validation environment. Do not present expected tool traces as observed results.
 
 ## References
 - [Claude Code quickstart](https://code.claude.com/docs/en/quickstart)

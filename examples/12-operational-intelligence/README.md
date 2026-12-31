@@ -1,5 +1,5 @@
 # 12 — Operational intelligence
-Original A05 exercise from playbook v0.21. Synthetic candidate registry and aggregate CI evidence, plus a telemetry observation. Not real GitHub/Jira/OTel ingestion. Unlike the four-check console, each candidate has one aggregate gate; eligible means only this local analytical contract.
+Reconcile a registry of five candidates with synthetic CI records. Each candidate has one aggregate gate here. A separate telemetry observation gives you a lead to investigate, without establishing cause.
 ## Contract
 Left join from candidate inventory preserves missing evidence. Exactly one matching PASS row -> eligible; zero -> unknown; any other evidence -> blocked. Duplicate IDs or orphan records reject entire input. Window is declared snapshot metadata, not a time filter. No inferred root cause. Digest identifies input bytes, not authenticity.
 ## PowerShell

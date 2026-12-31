@@ -1,7 +1,7 @@
 # 03 — Context engineering
 
 ## Objective
-Learn what survives a session, what loads on demand, and why context is not enforcement. Adapted from playbook v0.21 L04/L05 and Chapter 4 of Ken Kousen's Claude Code: Up and Running. This standalone checkpoint reuses the earlier validated Chapter 4 typing fixture; it adds passage navigation and persistence, but does not carry forward Example 02's combo exercise. No course code copied.
+Find out which instructions Claude sees when it reads a storage adapter. This standalone typing app adds passage navigation and persistence. It does not include the streak counter from Example 02.
 
 ## Setup
 Node 20+, npm, Git, PowerShell, Claude Code and a rehearsed local Ollama or native route from Example 02. No npm install needed. From repository root:
@@ -57,7 +57,7 @@ From presenter terminal in each candidate directory run npm test, git diff --che
 Global invariant → CLAUDE.md; subsystem convention → scoped rule; repeatable procedure → Skill (next lab); task-specific facts → prompt or referenced document; mandatory enforcement → permissions/hooks/tests as applicable. Imports are eager context, not lazy retrieval. Review conflicting user/project instructions rather than assuming deterministic precedence. AGENTS.md support is version/config dependent; inspect /memory before relying on it.
 
 ## Evidence
-Original Chapter 4 fixture extracted and executed with Node v22.16.0: 26/26 passed. This is offline application evidence, not evidence of Claude instruction loading. Browser, PowerShell, Claude Code, Ollama and compaction rehearsal remain pending. Use verification/observations.md; do not publish private session traces.
+Typing app tested with Node v22.16.0: 26/26 passed. This is offline application evidence, not evidence of Claude instruction loading. Browser, PowerShell, Claude Code, Ollama and compaction rehearsal remain pending. Use verification/observations.md; do not publish private session traces.
 
 ## Primary references reviewed 2026-12-18
 - https://code.claude.com/docs/en/memory

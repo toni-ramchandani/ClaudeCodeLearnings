@@ -1,5 +1,5 @@
 # 09 — PRD to product: Release Evidence Console
-Based on playbook v0.21 A03/D49. Original capstone, not a book chapter reproduction. The earlier Python authority is a single quality check; this lab uses synthetic multi-check evidence in a browser-side deterministic model. No actual MCP integration or production authorization. The starter UI is intentionally incomplete; the model is provided and tested separately.
+Build a read-only console from a product brief. The starter provides the policy and synthetic data. Your task is to make blocked, loading and unavailable states distinguishable in the browser.
 
 ## Setup (PowerShell from repo root)
 ```powershell

@@ -32,7 +32,7 @@ def main():
         two = work / "two"
         shutil.copytree(EX / "02-specification-and-plan/starter",two)
         verify = EX / "02-specification-and-plan/verification/acceptance.mjs"
-        run(["node",str(verify),str(two/"core.mjs")],two,1,("# fail 6",))
+        run(["node","--test-reporter=tap",str(verify),str(two/"core.mjs")],two,1,("# fail 6",))
         f = two / "core.mjs"
         f.write_text(f.read_text().split("export function combo")[0]+"""export function combo(expected, actual) {
   const words = expected.split(' ');
@@ -49,8 +49,8 @@ def main():
   return streak;
 }
 """,encoding="utf-8")
-        run(["node",str(verify),str(f)],two,0,("# pass 12",))
-        run(["node","--test"],EX/"03-context-engineering/starter",0,("# pass 26",))
+        run(["node","--test-reporter=tap",str(verify),str(f)],two,0,("# pass 12",))
+        run(["node","--test","--test-reporter=tap"],EX/"03-context-engineering/starter",0,("# pass 26",))
         four = work/"four"
         shutil.copytree(EX/"04-skills/starter",four)
         shutil.copytree(EX/"04-skills/extensions/.claude",four/".claude")
@@ -64,11 +64,13 @@ def main():
         run([PY,"-B",str(six/"verification/verify.py"),str(six/"starter")]+(["--mcp"] if args.mcp else []),ROOT)
         run([PY,"-B",str(EX/"07-orchestration/verification/worktrees.py")],ROOT)
         run([PY,"-B",str(EX/"08-plugins/verification/check_package.py"),"-v"],ROOT)
-        run(["node","--test",str(EX/"09-prd-to-product/verification/model.test.mjs")],ROOT)
+        run(["node","--test","--test-reporter=tap",str(EX/"09-prd-to-product/verification/model.test.mjs")],ROOT)
         run(["node",str(EX/"10-testing/verification/check.mjs")],ROOT)
         run([PY,"-B",str(EX/"11-issue-to-pr/verification/rehearse.py")],ROOT)
         run([PY,"-B",str(EX/"12-operational-intelligence/verification/test_analysis.py"),"-v"],ROOT)
         run([PY,"-B",str(EX/"13-durable-orchestration/verification/test_supervisor.py"),"-v"],ROOT)
+        run([PY, "-B", str(ROOT / "live/lab.py"), "replay"], ROOT)
+        run([PY, "-B", str(ROOT / "live/test_lab.py"), "-v"], ROOT)
     print("Regression completed; MCP protocol "+("checked" if args.mcp else "not requested"))
 
 if __name__ == "__main__":

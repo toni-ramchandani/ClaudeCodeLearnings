@@ -1,6 +1,6 @@
 # 07 — Subagents, Agent Teams and Git worktrees
 
-Based on supplied chapter 8 and playbook v0.21 L14–L16. Reuse Example 06 authority without installing MCP. The deliberately defective promotion decision fails open on unknown evidence. No real deployment. This small fixture demonstrates mechanics, not multi-agent superiority.
+The promotion function lets an unknown revision through. Compare a solo investigation with a delegated review. Example 06 supplies the data locally. Nothing deploys.
 
 ## Setup (PowerShell, repository root)
 ```powershell

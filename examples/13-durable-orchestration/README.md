@@ -1,5 +1,5 @@
 # 13 — Durable orchestration
-Extends playbook A01/L27/L28 and the ch11 bounded-loop reference. This is a deterministic local supervisor simulator, not a Claude SDK wrapper or a production workflow engine. The four-check contract is reused from Example 09; evidence is synthetic and supplied by trusted presenter, not actual test receipts.
+Restart a local SQLite supervisor between reservation and completion. The example uses synthetic checks and trusted inputs to study recovery. It cannot dispatch agents, authenticate approvals or deploy anything.
 ## Run
 From repository root:
 ```powershell

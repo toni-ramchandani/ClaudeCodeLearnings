@@ -54,6 +54,17 @@ class HookTests(unittest.TestCase):
             self.skipTest("symlink creation unavailable")
         self.assertEqual(self.run_hook("protect.py", self.event("alias/sample.txt")).returncode, 2)
 
+    def test_link_out_of_protected_directory(self):
+        public = self.root / "public.txt"
+        public.touch()
+        try:
+            (self.root / "generated" / "link.txt").symlink_to(public)
+        except (OSError, NotImplementedError):
+            self.skipTest("symlink creation unavailable")
+        for tool in ("Edit", "Write"):
+            event = self.event("generated/link.txt", tool)
+            self.assertEqual(self.run_hook("protect.py", event).returncode, 2)
+
     def test_post(self):
         result = self.run_hook("observe.py", self.event("public.txt", name="PostToolUse"))
         self.assertEqual(result.returncode, 0)

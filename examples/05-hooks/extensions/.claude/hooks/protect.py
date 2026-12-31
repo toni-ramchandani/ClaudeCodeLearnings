@@ -19,9 +19,13 @@ def main():
             if not cwd.is_absolute():
                 raise ValueError("relative cwd")
             path = cwd / path
-        relative = path.resolve().relative_to(root)
-        if not relative.parts or any(part.casefold() in {"generated", ".claude"} for part in relative.parts):
-            raise ValueError("protected target")
+        # A link can enter a protected directory or leave one. Check both names.
+        for target in (Path(os.path.abspath(path)), path.resolve()):
+            relative = target.relative_to(root)
+            if not relative.parts or any(
+                part.casefold() in {"generated", ".claude"} for part in relative.parts
+            ):
+                raise ValueError("protected target")
         return 0
     except (ValueError, KeyError, TypeError, OSError, RuntimeError):
         print("LAB05: edit target denied by policy.", file=sys.stderr)

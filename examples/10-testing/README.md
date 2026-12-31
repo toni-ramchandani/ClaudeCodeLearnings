@@ -1,5 +1,5 @@
 # 10 — Evidence-driven TDD and browser acceptance
-Chapter 10 describes a production-only startup failure despite green tests. This lab applies the same evidence-governance lesson to Example 09, not a reproduction of that incident. A stale-revision defect is intentionally introduced. Independent tests remain in the presenter checkout. Reference UI is supplied separately; never copy it into the agent's workspace before the task.
+The console accepts a passing check from an older revision. Reproduce the defect, then check the repair against an independent test suite. The [live workshop](../../live/) also demonstrates a plausible repair that slips through the original tests.
 ## Offline red/green/mutation
 From repo root: node examples/10-testing/verification/check.mjs. It runs the exact Example 09 oracle against a stale mutant, corrected model, missing-UAT mutant and always-deny mutant. Expected red is not infrastructure failure. The prior oracle independently enumerates four required checks. No LLM required.
 ## Live TDD (PowerShell)
