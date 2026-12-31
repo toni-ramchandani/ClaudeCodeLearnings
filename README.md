@@ -36,4 +36,4 @@ Use disposable workspaces, synthetic data and normal permissions. Inspect candid
 
 Run `python -B verification/regression.py` from the root. Install the [Example 06 requirements](examples/06-mcp/starter/requirements.txt) in a separate environment and add `--mcp` for the stdio protocol probe. The harness checks intentional failures as well as repairs. It also runs the workshop replay and tests for workspace scope.
 
-Check [Actions](https://github.com/toni-ramchandani/ClaudeCodeLearnings/actions) against your commit. The browser job targets the Example 10 reference, not a local workshop candidate. A successful offline run cannot establish live Claude behavior, browser accessibility or release approval.
+Check [Actions](https://github.com/toni-ramchandani/ClaudeCodeLearnings/actions) against your commit. The Chromium job tests two builds. It checks the Example 10 reference app, then prepares a fresh live console and applies the reference repair. Run the [browser checks](live/#5-record-exactly-what-passed) separately on your own candidate. A successful offline run cannot establish live Claude behavior, browser accessibility or release approval.
