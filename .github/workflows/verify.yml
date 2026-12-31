@@ -49,3 +49,13 @@ jobs:
         working-directory: examples/10-testing/verification
       - run: npx playwright test
         working-directory: examples/10-testing/verification
+      - name: Prepare the live workshop with the reference repair
+        run: |
+          python3 live/lab.py prepare --lab "$RUNNER_TEMP/q11"
+          cp examples/09-prd-to-product/starter/model.mjs "$RUNNER_TEMP/q11/model.mjs"
+          python3 live/lab.py check --lab "$RUNNER_TEMP/q11"
+      - name: Check the live workshop in Chromium
+        working-directory: examples/10-testing/verification
+        env:
+          LAB_APP: ${{ runner.temp }}/q11
+        run: npx playwright test
